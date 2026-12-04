@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
+      - name: Agent/docs contract
+        run: npm run check:docs
       - name: Unit tests
         run: npm test
       - name: Isolated tarball installation and exports

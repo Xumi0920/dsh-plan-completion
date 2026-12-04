@@ -3,6 +3,10 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: SemVer.
 
+## [Unreleased]
+
+- Replace agent-facing prose with executable contracts: `npm run check:docs` (version/Markdown/link/design-entry/README/release/volatile-claim rules) runs in CI; add docs-contract and UI-surface tests; prune AGENTS/CONTRIBUTING/design entry and remove the stale `host/README.md`. No runtime behavior changes.
+
 ## [0.4.3] - 2026-11-06
 
 - Expand README with installation/upgrade, current 0.4.x screenshots, keyboard and panel shortcuts, environment/configuration reference, exact test baseline, and a documentation navigation table.

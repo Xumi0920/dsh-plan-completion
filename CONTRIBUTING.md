@@ -16,30 +16,25 @@ After editing:
 - **Client code** (`client.js`): reload the DSH page (Ctrl+R). Linked local bundles do not hot-reload
   their client module.
 
-## Tests
+## Tests and checks
 
-```powershell
-node --test test/*.test.js
-```
-
-The suite has no third-party dependencies (Node `node:test` only) and runs in CI on Node 20/22.
+- `npm test` — unit/integration suite (Node `node:test`, Node 20/22 in CI).
+- `npm run check:docs` — executable docs contract: version sync, Markdown structure, local links,
+  design entry, README/install surface, release invariants, AGENTS/agent budget.
+- `npm run check:package` — offline tarball install, six exports, locale metadata, import smoke.
 
 ## Conventions
 
-- Before UI work, read [the design reference entry](docs/ui-design-contract.md), then use
-  existing authorized access to read the pinned private design baseline and its task route.
-  Keep this repository's business-specific boundaries and validation records here; do not
-  maintain a second full copy of the private reference. Historical designs do not override
-  the current baseline. [AGENTS.md](AGENTS.md) provides the Agent entry point.
-- Host and Client are separate halves: the Client may only talk to the Host through
-  `/plan-completion/*` same-origin HTTP routes. Keep this boundary.
-- Pure logic belongs in `host/*.js` so it can be unit-tested without a DSH runtime.
-- UI foreground, background and border colours use host theme tokens (`--dsw-alias-*`).
-  The pinned design baseline describes contrast checks and the limited shadow fallback.
-- The plugin must not modify the agent loop, prompts, tools or the session log. Plan/suggestion
-  state stays in the plugin.
+- Before UI work, read [the design reference entry](docs/ui-design-contract.md); the pinned private
+  baseline is the visual authority. Keep this repository's business boundaries here rather than
+  copying the baseline.
+- Host and Client are separate halves: the Client may only talk to the Host through same-origin
+  `/plan-completion/*` HTTP routes. Put pure logic in `host/*.js` so it is testable without a DSH runtime.
+- UI colour, route and host-DOM constraints are checked by tests and `check:docs`; visual judgment
+  (themes, narrow/long content) still requires a real DSH check.
 
 ## Release checklist
 
-See `docs/publish-assessment.md`. Minimum: tests green, CHANGELOG updated, no local absolute paths
-in README/config, debug routes disabled by default, and `debugDir` unset in shipped config.
+Run `npm test`, `npm run check:docs`, `npm run check:package`, update `CHANGELOG.md`, then tag/publish.
+`check:docs` enforces disabled debug routes, no `debugDir`, no absolute local paths and version sync;
+`check:package` enforces the published file/export surface.

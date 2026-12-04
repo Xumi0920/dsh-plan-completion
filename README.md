@@ -4,7 +4,6 @@
 [![npm](https://img.shields.io/npm/v/dsh-plan-completion?style=flat-square&color=4D6BFE)](https://www.npmjs.com/package/dsh-plan-completion)
 [![license](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 [![release](https://img.shields.io/github/v/release/Xumi0920/dsh-plan-completion?style=flat-square)](https://github.com/Xumi0920/dsh-plan-completion/releases/latest)
-[![tests](https://img.shields.io/badge/tests-292%20pass-brightgreen?style=flat-square)](.github/workflows/test.yml)
 [![requirements](https://img.shields.io/badge/requires-Node%20%3E%3D20%20%7C%20DSH%20%3E%3D0.2.1--rc.5-4D6BFE?style=flat-square)](package.json)
 
 DSH 计划/补全插件，为会话维护计划，在输入框上方展示下一步建议；Tab 只填入草稿，不自动发送。保留 DSH 原生回复、工具与长上下文。
@@ -123,7 +122,7 @@ llama.cpp 仍是第三方开源推理引擎，DSH 插件负责其生命周期，
 
 本地 embedding 不外发。若开启“发送检索片段给计划助手”，片段将经选定的 DSH 生成模型路由发送；本地检索不等于生成流程离线。计划和建议可明文持久化。默认存储跟随显式 DSH_HOME；自定义目录保留原义，旧共享目录不会自动导入隔离环境。详见[安全与隐私边界](docs/security.md)。
 
-运行 `npm test` 与 `npm run check:package`。当前基线：**292/292 PASS**（Ubuntu/Windows × Node 20/22），打包校验 **57 files / 6 exports**。后者离线安装实际 tarball，检查六个 Host 入口及各组件中英文说明。实验数据、测试脚本、截图和模型二进制不进入 npm 包。真实硬件检查可按托管说明运行 `scripts/check-managed-runtime.mjs`。
+运行 `npm test`、`npm run check:docs` 与 `npm run check:package`。CI 覆盖 Ubuntu/Windows × Node 20/22；`check:docs` 校验版本、Markdown/链接、设计入口、README 安装面与发布约束，`check:package` 离线安装实际 tarball 并检查六个 Host 入口及各组件中英文说明。实验数据、测试脚本、截图和模型二进制不进入 npm 包。真实硬件检查可按托管说明运行 `scripts/check-managed-runtime.mjs`。
 
 [历史设计与实验档案](docs/experiment-archive.md)保留在仓库，作为 v0.3.0 时代的历史快照（源码历史可用对应 tag 查看）；历史近 1M/多次压缩结果不当作本轮重新测试结果。
 
